@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YAM Data Hub</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --line: #e3e3df; --text: #1c1c1a; --muted: #75756f;
+  --accent: #2f5bd3; --skeleton: #ececE8; --ok: #1f7a4d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214; --panel: #1b1b1e; --line: #2c2c31; --text: #e8e8ea; --muted: #8d8d95;
+    --accent: #7c9cff; --skeleton: #232327; --ok: #6fd3a0;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.datasets { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+.datasets a { padding: 3px 11px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.datasets a:hover { color: var(--text); }
+.datasets a.on { background: var(--text); color: var(--bg); }
+#token { margin-left: auto; color: var(--muted); font-size: 12px; }
+#token.ok { color: var(--ok); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.lede { margin: 6px 0 22px; color: var(--muted); max-width: 640px; }
+#totals { display: flex; gap: 28px; flex-wrap: wrap; margin: 0 0 22px; }
+#totals div { display: flex; flex-direction: column; }
+#totals b { font-size: 22px; font-variant-numeric: tabular-nums; }
+#totals span { color: var(--muted); font-size: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.ds { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.ds h2 { margin: 0; font-size: 18px; }
+.ds .src { color: var(--muted); font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ds p { margin: 0; color: var(--muted); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nums div { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; background: var(--bg); }
+.nums b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted); font-size: 11px; }
+.share { height: 6px; border-radius: 3px; background: var(--skeleton); overflow: hidden; }
+.share i { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 3px; }
+.share-l { color: var(--muted); font-size: 11px; margin-top: -6px; }
+.actions { display: flex; gap: 8px; margin-top: auto; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); font-weight: 600; font-size: 13px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+h3 { margin: 32px 0 10px; font-size: 15px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+td { min-width: 220px; }
+.note { margin-top: 18px; color: var(--muted); font-size: 12px; }
+@media (max-width: 520px) { .nums { grid-template-columns: repeat(2, 1fr); } #token { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="datasets">
+    <a href="./" class="on">YAM</a>
+    <a href="/abc-robot-explorer/">ABC-130k</a>
+    <a href="/web-robot-explorer/">WEB</a>
+  </nav>
+  <span id="token"></span>
+</header>
+<main>
+  <h1>YAM robot data</h1>
+  <p class="lede">Bimanual teleoperation datasets recorded on YAM arms, explorable in the browser: tasks, episodes, multi-camera playback, joint plots and subtask annotations.</p>
+  <div id="totals"></div>
+  <div class="cards">
+    <article class="ds" id="abc">
+      <div><h2>ABC-130k</h2><span class="src">XDOF/ABC-130k</span></div>
+      <p>The largest open robot teleoperation dataset: two-arm YAM stations, MCAP episodes, with recording dates and operators indexed per episode.</p>
+      <div class="nums"></div>
+      <div class="share"><i></i></div><div class="share-l"></div>
+      <div class="actions"><a class="btn primary" href="/abc-robot-explorer/">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/XDOF/ABC-130k" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="web">
+      <div><h2>WEB</h2><span class="src">WorldEngineAI/WEB-Dataset</span></div>
+      <p>WorldEngine bimanual post-training corpus: 90 everyday tasks teleoperated with GELLO, LeRobot v3.0, task prompts plus per-frame subtask labels.</p>
+      <div class="nums"></div>
+      <div class="share"><i></i></div><div class="share-l"></div>
+      <div class="actions"><a class="btn primary" href="/web-robot-explorer/">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/WorldEngineAI/WEB-Dataset" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+  </div>
+
+  <h3>Side by side</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>ABC-130k</th><th>WEB</th></tr></thead>
+      <tbody>
+        <tr><th>Robot</th><td>Bimanual station, 2× 6-DoF YAM arms, parallel-jaw grippers</td><td>Bimanual YAM follower arms, GELLO leader teleoperation</td></tr>
+        <tr><th>Cameras</th><td>Top + 2 wrist (RealSense 640×480 or ZED-X stereo 1920×1200)</td><td>3: overhead + left/right wrist</td></tr>
+        <tr><th>State / action</th><td>Per-arm joint state (6 joints) + 4×4 end-effector pose, gripper aperture</td><td>14-dim joint state and action (7 per arm, gripper included), 60 Hz</td></tr>
+        <tr><th>Format</th><td>MCAP per episode (H.264 / H.265 video)</td><td>LeRobot v3.0: parquet frames + AV1 MP4</td></tr>
+        <tr><th>Language</th><td>Task instruction; subtask segments for annotated episodes</td><td>Task prompt per task; per-frame subtask labels (~91% of episodes)</td></tr>
+        <tr><th>Indexed here</th><td>Recording date and operator per episode</td><td>Episode lengths, video ranges, subtasks (read live)</td></tr>
+        <tr><th>License</th><td>Apache-2.0</td><td>CC BY-NC 4.0 (no redistribution)</td></tr>
+        <tr><th>Access</th><td>Gated on Hugging Face</td><td>Gated on Hugging Face (request form)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Both explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB come from its dataset card.</p>
+</main>
+<script>
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const WEB = { tasks: 90, episodes: 50266, hours: 923, frames: 199332169 };
+const nums = (el, d) => {
+  el.querySelector('.nums').innerHTML = [['tasks', fmt(d.tasks)], ['episodes', fmt(d.episodes)], ['hours', fmt(d.hours)], ['s / ep', (d.hours * 3600 / d.episodes).toFixed(0)]]
+    .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
+};
+function render(abc) {
+  const all = [abc, WEB].filter(Boolean);
+  const total = k => all.reduce((a, d) => a + d[k], 0);
+  document.getElementById('totals').innerHTML = [['datasets', 2], ['tasks', fmt(total('tasks'))], ['episodes', fmt(total('episodes'))], ['hours', fmt(total('hours'))]]
+    .map(([k, v]) => `<div><b>${v}</b><span>${k}${!abc && k !== 'datasets' ? ' (WEB only)' : ''}</span></div>`).join('');
+  const share = (id, d) => {
+    const el = document.getElementById(id);
+    if (!d) return;
+    nums(el, d);
+    const p = 100 * d.hours / total('hours');
+    el.querySelector('.share i').style.setProperty('--w', p.toFixed(1) + '%');
+    el.querySelector('.share-l').textContent = `${p.toFixed(0)}% of all hours here`;
+  };
+  share('abc', abc);
+  share('web', WEB);
+}
+render(null);
+// ABC totals come from the explorer's own precomputed index (same site).
+fetch('/abc-robot-explorer/index/summary.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(sum => {
+  if (!sum?.splits) return;
+  const names = new Set();
+  let episodes = 0, hours = 0;
+  for (const split of Object.values(sum.splits)) for (const [name, t] of Object.entries(split)) { names.add(name); episodes += t.episodes || 0; hours += t.hours || 0; }
+  render({ tasks: names.size, episodes, hours });
+}).catch(() => {});
+let saved = false;
+try { saved = !!localStorage.getItem('hf_token'); } catch { /* private mode */ }
+const tok = document.getElementById('token');
+tok.textContent = saved ? '● HF token saved in this browser' : 'No HF token yet — the explorers will ask for one';
+tok.classList.toggle('ok', saved);
+</script>
+</body>
+</html>
