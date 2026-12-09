@@ -23,8 +23,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 sys
 a { color: inherit; text-decoration: none; }
 header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 10px 16px;
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.datasets { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
-.datasets a { padding: 3px 11px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 13px; }
+.datasets { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.datasets a { flex: none; white-space: nowrap; padding: 3px 11px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 13px; }
 .datasets a:hover { color: var(--text); }
 .datasets a.on { background: var(--text); color: var(--bg); }
 #token { margin-left: auto; color: var(--muted); font-size: 12px; }
@@ -68,6 +68,7 @@ td { min-width: 220px; }
     <a href="./" class="on">YAM</a>
     <a href="/abc-robot-explorer/">ABC-130k</a>
     <a href="/web-robot-explorer/">WEB</a>
+    <a href="/molmoact-robot-explorer/">MolmoAct</a>
   </nav>
   <span id="token"></span>
 </header>
@@ -90,38 +91,46 @@ td { min-width: 220px; }
       <div class="share"><i></i></div><div class="share-l"></div>
       <div class="actions"><a class="btn primary" href="/web-robot-explorer/">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/WorldEngineAI/WEB-Dataset" target="_blank" rel="noreferrer">HF ↗</a></div>
     </article>
+    <article class="ds" id="molmo">
+      <div><h2>MolmoAct</h2><span class="src">allenai/MolmoAct2-BimanualYAM-Dataset</span></div>
+      <p>Ai2's MolmoAct2 training demonstrations on a bimanual YAM follower: tabletop tasks, LeRobot v3.0, per-episode annotated instructions. Public, no token needed.</p>
+      <div class="nums"></div>
+      <div class="share"><i></i></div><div class="share-l"></div>
+      <div class="actions"><a class="btn primary" href="/molmoact-robot-explorer/">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
   </div>
 
   <h3>Side by side</h3>
   <div class="scroll">
     <table>
-      <thead><tr><th></th><th>ABC-130k</th><th>WEB</th></tr></thead>
+      <thead><tr><th></th><th>ABC-130k</th><th>WEB</th><th>MolmoAct</th></tr></thead>
       <tbody>
-        <tr><th>Robot</th><td>Bimanual station, 2× 6-DoF YAM arms, parallel-jaw grippers</td><td>Bimanual YAM follower arms, GELLO leader teleoperation</td></tr>
-        <tr><th>Cameras</th><td>Top + 2 wrist (RealSense 640×480 or ZED-X stereo 1920×1200)</td><td>3: overhead + left/right wrist</td></tr>
-        <tr><th>State / action</th><td>Per-arm joint state (6 joints) + 4×4 end-effector pose, gripper aperture</td><td>14-dim joint state and action (7 per arm, gripper included), 60 Hz</td></tr>
-        <tr><th>Format</th><td>MCAP per episode (H.264 / H.265 video)</td><td>LeRobot v3.0: parquet frames + AV1 MP4</td></tr>
-        <tr><th>Language</th><td>Task instruction; subtask segments for annotated episodes</td><td>Task prompt per task; per-frame subtask labels (~91% of episodes)</td></tr>
-        <tr><th>Indexed here</th><td>Recording date and operator per episode</td><td>Episode lengths, video ranges, subtasks (read live)</td></tr>
-        <tr><th>License</th><td>Apache-2.0</td><td>CC BY-NC 4.0 (no redistribution)</td></tr>
-        <tr><th>Access</th><td>Gated on Hugging Face</td><td>Gated on Hugging Face (request form)</td></tr>
+        <tr><th>Robot</th><td>Bimanual station, 2× 6-DoF YAM arms, parallel-jaw grippers</td><td>Bimanual YAM follower arms, GELLO leader teleoperation</td><td>Bimanual YAM follower (bi_yam_follower)</td></tr>
+        <tr><th>Cameras</th><td>Top + 2 wrist (RealSense 640×480 or ZED-X stereo 1920×1200)</td><td>3: overhead + left/right wrist</td><td>3: top + left/right wrist, 640×360</td></tr>
+        <tr><th>State / action</th><td>Per-arm joint state (6 joints) + 4×4 end-effector pose, gripper aperture</td><td>14-dim joint state and action (7 per arm, gripper included), 60 Hz</td><td>14-dim joint state and action (6 joints + gripper per arm), 30 Hz</td></tr>
+        <tr><th>Format</th><td>MCAP per episode (H.264 / H.265 video)</td><td>LeRobot v3.0: parquet frames + AV1 MP4</td><td>LeRobot v3.0: parquet frames + AV1 MP4 (one merged dataset)</td></tr>
+        <tr><th>Language</th><td>Task instruction; subtask segments for annotated episodes</td><td>Task prompt per task; per-frame subtask labels (~91% of episodes)</td><td>34 task strings; an annotated instruction per episode</td></tr>
+        <tr><th>Indexed here</th><td>Recording date and operator per episode</td><td>Episode lengths, video ranges, subtasks (read live)</td><td>Episode lengths, video ranges, instructions (read live)</td></tr>
+        <tr><th>License</th><td>Apache-2.0</td><td>CC BY-NC 4.0 (no redistribution)</td><td>Apache-2.0</td></tr>
+        <tr><th>Access</th><td>Gated on Hugging Face</td><td>Gated on Hugging Face (request form)</td><td>Public</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Both explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB come from its dataset card.</p>
+  <p class="note">Both explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB and MolmoAct come from their dataset metadata.</p>
 </main>
 <script>
 const fmt = n => Math.round(n).toLocaleString('en-US');
-const WEB = { tasks: 90, episodes: 50266, hours: 923, frames: 199332169 };
+const WEB = { tasks: 90, episodes: 50266, hours: 923 };
+const MOLMO = { tasks: 34, episodes: 32246, hours: 704.1 };
 const nums = (el, d) => {
   el.querySelector('.nums').innerHTML = [['tasks', fmt(d.tasks)], ['episodes', fmt(d.episodes)], ['hours', fmt(d.hours)], ['s / ep', (d.hours * 3600 / d.episodes).toFixed(0)]]
     .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
 };
 function render(abc) {
-  const all = [abc, WEB].filter(Boolean);
+  const all = [abc, WEB, MOLMO].filter(Boolean);
   const total = k => all.reduce((a, d) => a + d[k], 0);
-  document.getElementById('totals').innerHTML = [['datasets', 2], ['tasks', fmt(total('tasks'))], ['episodes', fmt(total('episodes'))], ['hours', fmt(total('hours'))]]
-    .map(([k, v]) => `<div><b>${v}</b><span>${k}${!abc && k !== 'datasets' ? ' (WEB only)' : ''}</span></div>`).join('');
+  document.getElementById('totals').innerHTML = [['datasets', 3], ['tasks', fmt(total('tasks'))], ['episodes', fmt(total('episodes'))], ['hours', fmt(total('hours'))]]
+    .map(([k, v]) => `<div><b>${v}</b><span>${k}${!abc && k !== 'datasets' ? ' (without ABC)' : ''}</span></div>`).join('');
   const share = (id, d) => {
     const el = document.getElementById(id);
     if (!d) return;
@@ -132,6 +141,7 @@ function render(abc) {
   };
   share('abc', abc);
   share('web', WEB);
+  share('molmo', MOLMO);
 }
 render(null);
 // ABC totals come from the explorer's own precomputed index (same site).
