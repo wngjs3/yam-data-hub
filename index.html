@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>YAM Data Hub</title>
+<title>Robot Data Hub</title>
 <style>
 :root {
   --bg: #f6f6f4; --panel: #ffffff; --line: #e3e3df; --text: #1c1c1a; --muted: #75756f;
@@ -58,6 +58,7 @@ th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: le
 th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
 tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 td { min-width: 220px; }
+.section { margin: 26px 0 6px; font-size: 15px; }
 .note { margin-top: 18px; color: var(--muted); font-size: 12px; }
 @media (max-width: 520px) { .nums { grid-template-columns: repeat(2, 1fr); } #token { display: none; } }
 </style>
@@ -65,15 +66,20 @@ td { min-width: 220px; }
 <body>
 <header>
   <nav class="datasets">
-    <a href="./" class="on">YAM</a>
+    <a href="./" class="on">Hub</a>
     <a href="/abc-robot-explorer/">ABC-130k</a>
     <a href="/web-robot-explorer/">WEB</a>
     <a href="/molmoact-robot-explorer/">MolmoAct</a>
+    <a href="/lerobot-explorer/#/droid">DROID</a>
+    <a href="/lerobot-explorer/#/oxe">OXE</a>
+    <a href="/lerobot-explorer/#/robocoin">RoboCOIN</a>
+    <a href="/lerobot-explorer/#/tacverse">TacVerse</a>
   </nav>
   <span id="token"></span>
 </header>
 <main>
-  <h1>YAM robot data</h1>
+  <h1>Robot data</h1>
+  <h3 class="section">YAM arms</h3>
   <p class="lede">Bimanual teleoperation datasets recorded on YAM arms, explorable in the browser: tasks, episodes, multi-camera playback, joint plots and subtask annotations.</p>
   <div id="totals"></div>
   <div class="cards">
@@ -116,7 +122,36 @@ td { min-width: 220px; }
       </tbody>
     </table>
   </div>
-  <p class="note">Both explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB and MolmoAct come from their dataset metadata.</p>
+
+  <h3 class="section">Other robots</h3>
+  <p class="lede">More LeRobot-format datasets, all opened in one general explorer. Browse by dataset or group by robot.</p>
+  <div class="cards">
+    <article class="ds" id="droid">
+      <div><h2>DROID</h2><span class="src">lerobot/droid_1.0.1</span></div>
+      <p>Franka Panda manipulation in diverse real scenes: 3 cameras and a natural-language instruction per episode. Public.</p>
+      <div class="nums"><div><b>95,658</b><span>episodes</span></div><div><b>512</b><span>hours</span></div><div><b>49,630</b><span>instructions</span></div><div><b>15</b><span>fps</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/droid">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/lerobot/droid_1.0.1" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="oxe">
+      <div><h2>Open X-Embodiment</h2><span class="src">lerobot · collection</span></div>
+      <p>The LeRobot ports of the Open X-Embodiment datasets (DROID, Bridge, TACO Play, Berkeley UR5 and more), one entry per source dataset. Public.</p>
+      <div class="nums"><div><b>56</b><span>datasets</span></div><div><b>20+</b><span>robots</span></div><div><b>v3.0</b><span>format</span></div><div><b>public</b><span>access</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/oxe">Open explorer</a><a class="btn" href="https://huggingface.co/collections/lerobot/open-x-embodiment-68de658d8b544a43be4c6687" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="robocoin">
+      <div><h2>RoboCOIN</h2><span class="src">huggingface.co/RoboCOIN</span></div>
+      <p>Many embodiments (Alphabot, Kuavo, Airbot, Agilex Cobot Magic, Galaxea R1, Unitree G1, …), one dataset per robot × task. About half are gated.</p>
+      <div class="nums"><div><b>836</b><span>datasets</span></div><div><b>15+</b><span>robots</span></div><div><b>v2.1</b><span>format</span></div><div><b>452</b><span>gated</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/robocoin">Open explorer</a><a class="btn" href="https://huggingface.co/RoboCOIN" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="tacverse">
+      <div><h2>TacVerse</h2><span class="src">TacVerse/TacVerse</span></div>
+      <p>Bimanual visuo-tactile data from handheld UMI grippers with Xense sensors: four tactile streams on every frame, one folder per task. Gated (auto-approved).</p>
+      <div class="nums"><div><b>75,000+</b><span>episodes</span></div><div><b>1,400+</b><span>hours</span></div><div><b>150+</b><span>tasks</span></div><div><b>30</b><span>fps</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/tacverse">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/TacVerse/TacVerse" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+  </div>
+  <p class="note">The explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB and MolmoAct come from their dataset metadata.</p>
 </main>
 <script>
 const fmt = n => Math.round(n).toLocaleString('en-US');
