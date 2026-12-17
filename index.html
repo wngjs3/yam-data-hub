@@ -78,6 +78,8 @@ td { min-width: 220px; }
     <a href="/lerobot-explorer/#/agibot">AgiBot</a>
     <a href="/lerobot-explorer/#/bridge">Bridge</a>
     <a href="/lerobot-explorer/#/bridge-train">Bridge 256</a>
+    <a href="/lerobot-explorer/#/egodex">EgoDex</a>
+    <a href="/lerobot-explorer/#/egoverse">EgoVerse</a>
   </nav>
   <span id="token"></span>
 </header>
@@ -165,6 +167,18 @@ td { min-width: 220px; }
       <p>WidowX 250 arm in 24 toy-kitchen and tabletop environments: pick-and-place, pushing, folding, opening drawers and more, each episode with a language instruction. Read from NVIDIA's LeRobot v3.0 port. CC BY 4.0.</p>
       <div class="nums"><div><b>50,415</b><span>episodes</span></div><div><b>100</b><span>hours</span></div><div><b>22,199</b><span>instructions</span></div><div><b>5</b><span>fps</span></div></div>
       <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/bridge">Open explorer</a><a class="btn" href="/lerobot-explorer/#/bridge-train">Train split · 256 px</a><a class="btn" href="https://rail-berkeley.github.io/bridgedata/" target="_blank" rel="noreferrer">Site ↗</a><a class="btn" href="https://huggingface.co/datasets/nvidia/BridgeData2_LeRobot_v3" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="egodex">
+      <div><h2>EgoDex</h2><span class="src">apple/ml-egodex</span></div>
+      <p>Egocentric video recorded on Apple Vision Pro: people doing dexterous tabletop tasks, with tracked 3D hand and upper-body pose. Read from a community LeRobot v3.0 port, one folder per task. CC BY-NC-ND 4.0.</p>
+      <div class="nums"><div><b>338k</b><span>episodes</span></div><div><b>829</b><span>hours</span></div><div><b>194</b><span>tasks</span></div><div><b>30</b><span>fps</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/egodex">Open explorer</a><a class="btn" href="https://github.com/apple/ml-egodex" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn" href="https://huggingface.co/datasets/griffinlabs/EgoDex-LeRobot-v3.0" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="egoverse">
+      <div><h2>EgoVerse</h2><span class="src">egoverse.ai</span></div>
+      <p>Egocentric video of people doing everyday manipulation, with head pose, eye gaze and 3D hand keypoints, from three capture sources (Mecka, Scale, Aria). Read from LeRobot v3.0 ports; gated, so each repo needs a one-click agreement on Hugging Face. CC BY-SA 4.0.</p>
+      <div class="nums"><div><b>103k</b><span>episodes</span></div><div><b>1,147</b><span>hours</span></div><div><b>3</b><span>sources</span></div><div><b>30</b><span>fps</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/egoverse">Open explorer</a><a class="btn" href="https://egoverse.ai" target="_blank" rel="noreferrer">Site ↗</a><a class="btn" href="https://huggingface.co/collections/Jay-Ye/unidata" target="_blank" rel="noreferrer">HF ↗</a></div>
     </article>
   </div>
   <p class="note">The explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB and MolmoAct come from their dataset metadata.</p>
