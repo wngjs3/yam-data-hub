@@ -83,6 +83,8 @@ td { min-width: 220px; }
     <a href="/lerobot-explorer/#/egoverse">EgoVerse</a>
     <a href="/lerobot-explorer/#/realomni">RealOmni</a>
     <a href="/lerobot-explorer/#/human1m">Human-1M</a>
+    <a href="/lerobot-explorer/#/robodojo">RoboDojo</a>
+    <a href="/lerobot-explorer/#/robodojo-real">RoboDojo Real</a>
   </nav>
   <span id="token"></span>
 </header>
@@ -200,6 +202,12 @@ td { min-width: 220px; }
       <p>NVIDIA's open 100K-hour slice of egocentric human work: stereo head camera and wrist cameras, head and hand tracking, a task description per episode. Read straight from the LeRobot v3.0 shards in NVIDIA's Hugging Face bucket, nothing to download. CC BY 4.0.</p>
       <div class="nums"><div><b>98k</b><span>hours</span></div><div><b>3.4M</b><span>episodes</span></div><div><b>545</b><span>batches</span></div><div><b>30</b><span>fps</span></div></div>
       <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/human1m">Open explorer</a><a class="btn" href="https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K" target="_blank" rel="noreferrer">HF ↗</a></div>
+    </article>
+    <article class="ds" id="robodojo">
+      <div><h2>RoboDojo</h2><span class="src">RoboDojo-Benchmark/RoboDojo</span></div>
+      <p>Training data of the RoboDojo sim-and-real benchmark. Sim: 35 Isaac Sim bimanual tasks with 100 demos each (official LeRobot v3.0 copy). Real: 18 tasks with 100 demos each on Piper, Piper X and ARX X5 arms, shown through their preview videos. Non-commercial research use.</p>
+      <div class="nums"><div><b>3,500</b><span>sim episodes</span></div><div><b>20.6</b><span>sim hours</span></div><div><b>1,800</b><span>real episodes</span></div><div><b>53</b><span>tasks</span></div></div>
+      <div class="actions"><a class="btn primary" href="/lerobot-explorer/#/robodojo">Open sim</a><a class="btn" href="/lerobot-explorer/#/robodojo-real">Open real</a><a class="btn" href="https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo" target="_blank" rel="noreferrer">HF ↗</a></div>
     </article>
   </div>
   <p class="note">The explorers read the data straight from Hugging Face with a token stored only in this browser; it is shared between them. Figures for WEB and MolmoAct come from their dataset metadata.</p>
